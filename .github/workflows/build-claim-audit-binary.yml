@@ -81,16 +81,14 @@ jobs:
           TOOL_ID: ${{ needs.meta.outputs.tool_id }}
           PLATFORM: ${{ matrix.platform }}
         run: |
-          archive="dist-anna/$TOOL_ID-$PLATFORM.tar.gz"
-
+          archive_name="$TOOL_ID-$PLATFORM.tar.gz"
+          cd dist-anna
           if command -v shasum >/dev/null 2>&1; then
-            shasum -a 256 "$archive" > "$archive.sha256"
+            shasum -a 256 "$archive_name" > "$archive_name.sha256"
           else
-            sha256sum "$archive" > "$archive.sha256"
+            sha256sum "$archive_name" > "$archive_name.sha256"
           fi
-
-          cat "$archive.sha256"
-
+          cat "$archive_name.sha256"
       - name: Verify expected archive exists
         working-directory: ${{ env.EXECUTA_DIR }}
         env:

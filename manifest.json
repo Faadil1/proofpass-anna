@@ -1,26 +1,52 @@
 {
   "schema": 2,
-  "permissions": ["tools.invoke", "storage.read", "storage.write"],
+  "permissions": [
+    "tools.invoke",
+    "storage.read",
+    "storage.write"
+  ],
   "required_executas": [
-    { "tool_id": "tool-faadil-claim-audit-zx7usfbg", "min_version": "1.0.0" }
+    {
+      "tool_id": "tool-faadil-claim-audit-zx7usfbg",
+      "min_version": "1.1.0"
+    }
   ],
   "ui": {
-    "bundle": { "format": "static-spa", "entry": "index.html" },
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html"
+    },
     "views": [
       {
         "name": "main",
         "title": "ProofPass",
         "default": true,
-        "min_size": { "w": 420, "h": 560 },
-        "default_size": { "w": 560, "h": 720 },
-        "max_size": { "w": 880, "h": 1080 },
+        "min_size": {
+          "w": 420,
+          "h": 560
+        },
+        "default_size": {
+          "w": 560,
+          "h": 720
+        },
+        "max_size": {
+          "w": 880,
+          "h": 1080
+        },
         "icon": "icon.svg"
       }
     ],
     "host_api": {
-      "tools": ["required:tool-faadil-claim-audit-zx7usfbg"],
-      "storage": ["get", "set"],
-      "window": ["set_title"]
+      "tools": [
+        "required:tool-faadil-claim-audit-zx7usfbg"
+      ],
+      "storage": [
+        "get",
+        "set"
+      ],
+      "window": [
+        "set_title"
+      ]
     }
   }
 }

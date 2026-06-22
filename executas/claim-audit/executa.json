@@ -1,14 +1,12 @@
 {
   "slug": "claim-audit",
   "name": "Claim Audit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "executa_type": "tool",
-  "description": "Analyzes text for unsupported, overstated, or evidence-needing claims using deterministic heuristics. Analysis only — does not decide, approve, or persist.",
-
+  "description": "Analyzes text for unsupported, overstated, or evidence-needing claims using deterministic heuristics. Optionally improves a flagged rewrite through Anna Sampling, with a deterministic fallback.",
   "tool_id": "tool-faadil-claim-audit-zx7usfbg",
   "type": "python",
   "enabled": true,
-
   "distribution": {
     "active": "local",
     "profiles": {
@@ -18,6 +16,5 @@
       }
     }
   },
-
-  "_comment": "Local-only dev placeholder tool_id for the hackathon spike/build. No minting step performed; this Executa is not published. To publish, mint a real tool_id at https://anna.partners/executa and apply it to pyproject.toml [project].name + [project.scripts], claim_audit_plugin.py (no name field to change — manifest intentionally omits it), manifest.json, and bundle/app.js's TOOL_ID."
+  "_comment": "Published Anna Executa. Identity is stored in .anna/executa.json; tool_id and release metadata must remain synchronized."
 }
