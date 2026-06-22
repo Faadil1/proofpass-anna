@@ -1,0 +1,39 @@
+=== AI-Enhancement Path: Real Invocation Attempt ===
+
+Real call made: tools.invoke({tool_id: "tool-local-claim-audit", method: "improve_rewrite", ...})
+against the real, running `anna-app dev --no-llm` server (port 5185), hitting
+the real spawned claim-audit Executa process.
+
+Result: {"ok": true, "result": {"rewrite": "Our platform often works perfectly.", "source": "deterministic"}}
+
+Classification: ENVIRONMENT_BLOCKED (live AI specifically; the fallback path itself is LIVE-PROVEN)
+
+Root cause (confirmed via source inspection of anna_app_runtime_local/store.py
+and session.py, traced earlier this session):
+- sampling/createMessage routes to ("llm", "complete") in the dispatcher
+- llm_complete() delegates to self._host_call, which requires a Node-side
+  LlmBridge wired with real credentials
+- --no-llm explicitly disables the LlmBridge
+- Without it, _delegate() raises NotImplementedError, which the dispatcher
+  maps to a clean `not_implemented` HostRpcError (JSON-RPC -32004)
+- My plugin's _sample() function caught this (wrapped as SamplingUnavailable)
+  and improve_rewrite() correctly fell back to the deterministic rewrite
+
+Auth check: `anna-app whoami` → "(no accounts — run `anna-app login --host <nexus-url>`)"
+No PAT exists in this sandbox. `anna-app login --host <url>` requires an
+interactive device-flow browser authorization that cannot be completed here
+(no browser, no network path to Anna's auth host, no credentials provided).
+
+Exact command + prompt that would be required to unblock:
+  anna-app login --host https://anna.partners
+  (or whichever nexus host the real account targets)
+  -> opens a device-flow URL in a browser for the user to approve
+
+No secrets were requested or exposed in this session. The runnable local
+artifact (ProofPass with deterministic fallback) remains fully valid and
+was not modified to require authentication for its core function.
+
+This matches the acceptance gate's documented allowed value:
+  ai_live_invocation: PASS_OR_ENVIRONMENT_BLOCKED  -> ENVIRONMENT_BLOCKED
+The deterministic application is NOT blocked by this -- analyze() and the
+full approve/edit/reject/storage flow work identically with or without AI.

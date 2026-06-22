@@ -1,0 +1,41 @@
+=== 17 PLUGIN TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/claude/proofpass/executas/claim-audit/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/proofpass
+collecting ... collected 17 items
+
+tests/plugin/test_claim_audit_contract.py::test_describe_returns_analyze_tool PASSED [  5%]
+tests/plugin/test_claim_audit_contract.py::test_describe_does_not_expose_review_actions PASSED [ 11%]
+tests/plugin/test_claim_audit_contract.py::test_valid_invoke_returns_structured_claims PASSED [ 17%]
+tests/plugin/test_claim_audit_contract.py::test_seeded_input_flags_expected_classifications PASSED [ 23%]
+tests/plugin/test_claim_audit_contract.py::test_empty_input_rejected PASSED [ 29%]
+tests/plugin/test_claim_audit_contract.py::test_missing_text_argument_rejected PASSED [ 35%]
+tests/plugin/test_claim_audit_contract.py::test_unknown_tool_rejected PASSED [ 41%]
+tests/plugin/test_claim_audit_contract.py::test_malformed_json_rejected PASSED [ 47%]
+tests/plugin/test_improve_rewrite.py::test_improve_rewrite_uses_ai_result_on_success PASSED [ 52%]
+tests/plugin/test_improve_rewrite.py::test_improve_rewrite_falls_back_on_malformed_ai_response PASSED [ 58%]
+tests/plugin/test_improve_rewrite.py::test_improve_rewrite_falls_back_on_oversized_ai_response PASSED [ 64%]
+tests/plugin/test_improve_rewrite.py::test_improve_rewrite_falls_back_when_sampling_raises_unavailable PASSED [ 70%]
+tests/plugin/test_improve_rewrite.py::test_improve_rewrite_falls_back_to_original_when_no_deterministic_rewrite PASSED [ 76%]
+tests/plugin/test_improve_rewrite.py::test_improve_rewrite_handler_never_raises_even_on_internal_error PASSED [ 82%]
+tests/plugin/test_improve_rewrite.py::test_manifest_declares_no_api_key_credentials PASSED [ 88%]
+tests/plugin/test_improve_rewrite.py::test_manifest_declares_llm_sample_capability_not_a_raw_api PASSED [ 94%]
+tests/plugin/test_improve_rewrite.py::test_sample_function_never_reads_environment_api_keys PASSED [100%]
+
+============================== 17 passed in 0.40s ==============================
+=== 11 BUNDLE TESTS ===
+
+ RUN  v2.1.9 /home/claude/proofpass
+
+ ✓ tests/bundle/app.spec.ts (11 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  16:39:20
+   Duration  932ms (transform 208ms, setup 0ms, collect 198ms, tests 19ms, environment 0ms, prepare 199ms)
+
+
+=== STRICT MANIFEST VALIDATION ===
+[validate] @anna-ai/app-schema dispatcher_version=0.10.0  (/home/claude/.npm-global/lib/node_modules/@anna-ai/cli/node_modules/@anna-ai/app-schema)
+✓ validate passed

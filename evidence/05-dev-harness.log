@@ -1,0 +1,10 @@
+anna-app dev
+  manifest          /home/claude/proofpass/manifest.json
+  bundle            /home/claude/proofpass/bundle/index.html
+  runtime           uvx anna-app-runtime-local@0.2.0a9
+  browser sdk       npm @anna-ai/app-runtime
+  spawning python bridge…
+  ✓ bridge ready
+  executas          tool-local-claim-audit
+✗ no developer PAT on disk — run `anna-app login --host <nexus-url>` first.
+  (or use `--no-llm` / `--mock-llm <fixture>` to develop offline.)

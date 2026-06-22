@@ -1,0 +1,15 @@
+{
+  "name": "proofpass",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ProofPass — Anna App. Claim-audit Executa + UI bundle, Phase 1 MVP.",
+  "scripts": {
+    "validate": "anna-app validate --strict",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@anna-ai/cli": "^0.1.22",
+    "playwright": "^1.61.0",
+    "vitest": "^2.1.0"
+  }
+}

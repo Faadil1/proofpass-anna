@@ -1,0 +1,14 @@
+{
+    "ok": true,
+    "result": {
+        "claims": [
+            {
+                "id": "d6f2451c1270",
+                "original_text": "Our platform always works perfectly.",
+                "classification": "OVERSTATED",
+                "reason": "Contains an absolute claim ('always') that is rarely literally true and hard to defend.",
+                "suggested_rewrite": "Our platform often works perfectly."
+            }
+        ]
+    }
+}

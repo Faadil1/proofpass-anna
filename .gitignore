@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+*.venv/
+.venv/
+
+# Node
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# uv / Python project lock noise that regenerates from pyproject.toml
+# (kept out of git so CI/local always resolves fresh; uv.lock itself is
+# intentionally tracked at the project root level for reproducibility —
+# see exception below for the one we keep)
+
+# Build artifacts (PyInstaller output, never commit binaries)
+executas/claim-audit/build/
+executas/claim-audit/dist/
+executas/claim-audit/dist-anna/
+
+# Anna user-level credentials / account state — NEVER commit these.
+# This is distinct from the per-Executa identity cache, which we keep
+# (see exception below).
+.anna-credentials/
+**/credentials.json
+**/.config/anna/
+*.pat
+*.env
+.env.*
+
+# Explicitly KEEP the Executa identity cache (server-minted tool_id
+# record) even though it lives under a .anna/ directory — this is not a
+# credential, just an identity pointer, and the project instructions
+# require it to be included.
+!executas/claim-audit/.anna/
+!executas/claim-audit/.anna/executa.json
+
+# OS / editor noise
+.DS_Store
+*.swp
+*.bak
+
+# Pre-publish archives, backups, and transfer packages — these were
+# working artifacts for moving the project between sandboxes, not part
+# of the source-controlled project itself.
+*.zip
+*.zip.sha256
+*-transfer.zip
+*-submission-final.zip
+*-staging/
+proofpass-final-staging/

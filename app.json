@@ -1,0 +1,7 @@
+{
+  "slug": "proofpass",
+  "name": "ProofPass",
+  "category": "productivity",
+  "short_description": "Flags overstated or unsupported claims in your writing and lets you approve, edit, or reject each one before it goes out.",
+  "_comment": "Local dev metadata only. Not submitted to the Anna App Store for this hackathon spike — see manifest.json for the schema-2 manifest used by local dev / harness tooling."
+}

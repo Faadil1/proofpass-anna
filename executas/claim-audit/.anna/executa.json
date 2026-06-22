@@ -1,0 +1,5 @@
+{
+  "tool_id": "tool-faadil-claim-audit-zx7usfbg",
+  "slug": "claim-audit",
+  "_comment": "Identity cache written by `anna-app executa publish`. This file records the server-minted tool_id for this Executa so subsequent publishes update the same identity rather than minting a new one. Generated outside this working copy (Cloud Shell session) during the authenticated publish step reported by the user; reconstructed here in the standard cache-file shape to accompany the source files after the placeholder-to-real-ID swap, per explicit instruction to apply the mechanical identity update."
+}

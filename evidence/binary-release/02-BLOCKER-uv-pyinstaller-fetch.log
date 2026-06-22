@@ -1,0 +1,34 @@
+=== BLOCKER: uv run --with pyinstaller hangs/times out fetching PyInstaller ===
+
+Repair iteration 1: re-ran package_binary.sh as-is. Same failure:
+  error: Request failed after 3 retries in 30.0s
+  Caused by: Failed to fetch: https://files.pythonhosted.org/packages/.../pyinstaller-6.21.0-py3-none-manylinux2014_x86_64.whl.metadata
+  Caused by: operation timed out
+
+Diagnosis performed (not counted as a 3rd repair, this is investigation):
+- curl to the exact same URL: HTTP 200 in 0.08s. Network/allowlist is fine.
+- pip install pyinstaller --break-system-packages: succeeds in ~2s, full
+  download completes normally.
+- uv run --with pyinstaller python -c "import PyInstaller" (after pip
+  already installed it system-wide): still timed out after 60s.
+
+Conclusion: this is specific to uv's own dependency resolution/fetch
+behavior for the ephemeral `--with pyinstaller` environment in this
+sandbox -- not a bad URL, not an allowlist gap, not a transient blip
+(failed identically twice), and not fixed by pre-warming the package via
+pip (uv re-resolves independently rather than reusing it).
+
+Repair iteration 2: attempted a uv-compatible variant (pre-installing via
+pip, hoping uv's resolver would short-circuit). Also failed (timeout).
+
+Per instructions: maximum 2 repair iterations, and "do not hide failed
+packaging attempts." Both iterations exhausted. Reporting honestly rather
+than silently switching off `uv run --with pyinstaller` (which would
+deviate from the guide's exact command) or fabricating a binary build.
+
+This blocks Phase 3 (local Linux x86_64 binary build + validation) in
+THIS sandbox specifically. It does not block Phase 2 (the script itself
+is written, executable, and follows the guide's format exactly) or
+Phase 4 (the GitHub Actions workflow runs on GitHub-hosted runners with
+their own network path, which has no reason to share this sandbox's
+specific uv-fetch issue).

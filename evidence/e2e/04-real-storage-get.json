@@ -1,0 +1,21 @@
+{
+    "ok": true,
+    "result": {
+        "value": {
+            "claims": [
+                {
+                    "id": "71f743911ceb",
+                    "classification": "OVERSTATED"
+                }
+            ],
+            "decisions": {
+                "71f743911ceb": {
+                    "decision": "edit",
+                    "final_text": "Our platform is the first and only solution proven to eliminate 100% of reporting errors and often saves every team at least 20 hours per week."
+                }
+            },
+            "final_text": "Our platform is the first and only solution proven to eliminate 100% of reporting errors and often saves every team at least 20 hours per week.",
+            "saved_at": "2026-06-22T07:00:00.000Z"
+        }
+    }
+}

@@ -1,0 +1,19 @@
+=== empty text through real server ===
+{
+    "ok": false,
+    "error": {
+        "code": "tool_failed",
+        "message": "text must be a non-empty string",
+        "details": {}
+    }
+}
+
+=== undeclared tool_id through real server (ACL enforcement) ===
+{
+    "ok": false,
+    "error": {
+        "code": "permission_denied",
+        "message": "tool 'tool-not-declared' not whitelisted by host_api.tools",
+        "details": {}
+    }
+}

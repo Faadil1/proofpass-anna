@@ -1,0 +1,10 @@
+
+ RUN  v2.1.9 /home/claude/proofpass
+
+ ✓ tests/bundle/app.spec.ts (11 tests) 11ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  06:44:19
+   Duration  447ms (transform 139ms, setup 0ms, collect 134ms, tests 11ms, environment 0ms, prepare 98ms)
+

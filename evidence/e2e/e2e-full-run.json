@@ -1,0 +1,231 @@
+[
+  {
+    "step": "01_session_create (app load)",
+    "result": {
+      "session_id": "sess-1",
+      "window_uuid": "436989ee-97d9-46d5-be7c-f999ef871c3f",
+      "token": "[REDACTED_DEV_SESSION_TOKEN]",
+      "expires_in": 30,
+      "view": "main",
+      "view_meta": {
+        "name": "main",
+        "title": "ProofPass",
+        "default": true,
+        "min_size": {
+          "w": 420,
+          "h": 560
+        },
+        "default_size": {
+          "w": 560,
+          "h": 720
+        },
+        "max_size": {
+          "w": 880,
+          "h": 1080
+        },
+        "resizable": true,
+        "movable": true,
+        "single_instance": false,
+        "icon": "icon.svg"
+      }
+    }
+  },
+  {
+    "step": "02_real_tools_invoke (seed text -> analyze)",
+    "result": {
+      "ok": true,
+      "result": {
+        "claims": [
+          {
+            "id": "5bf8f85e22ec",
+            "original_text": "Our revolutionary platform is the first and only solution proven to eliminate 100% of reporting errors and always saves every team at least 20 hours per week.",
+            "classification": "OVERSTATED",
+            "reason": "Contains an absolute claim ('always') that is rarely literally true and hard to defend.",
+            "suggested_rewrite": "Our revolutionary platform is the first and only solution proven to eliminate 100% of reporting errors and often saves every team at least 20 hours per week."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "step": "03_structured_claims_shape",
+    "result": {
+      "claim_count": 1,
+      "claims": [
+        {
+          "id": "5bf8f85e22ec",
+          "original_text": "Our revolutionary platform is the first and only solution proven to eliminate 100% of reporting errors and always saves every team at least 20 hours per week.",
+          "classification": "OVERSTATED",
+          "reason": "Contains an absolute claim ('always') that is rarely literally true and hard to defend.",
+          "suggested_rewrite": "Our revolutionary platform is the first and only solution proven to eliminate 100% of reporting errors and often saves every team at least 20 hours per week."
+        }
+      ]
+    }
+  },
+  {
+    "step": "04_real_tools_invoke (multi-sentence, for approve/edit/reject coverage)",
+    "result": {
+      "ok": true,
+      "result": {
+        "claims": [
+          {
+            "id": "71c2f638ce41",
+            "original_text": "Our revolutionary platform is the first and only solution on the market.",
+            "classification": "NEEDS_EVIDENCE",
+            "reason": "Uses the superlative 'revolutionary' without citing evidence or a source to support the comparison.",
+            "suggested_rewrite": "Our a strong platform is the first and only solution on the market."
+          },
+          {
+            "id": "2db970fe2be7",
+            "original_text": "It is proven to eliminate 100% of reporting errors.",
+            "classification": "NEEDS_EVIDENCE",
+            "reason": "Claims production-readiness or proven status without test results, metrics, or a track record cited.",
+            "suggested_rewrite": "It is proven to eliminate 100% of reporting errors. (pending test results)"
+          },
+          {
+            "id": "1ada3fa16adf",
+            "original_text": "The dashboard refreshes every five minutes.",
+            "classification": "SUPPORTED",
+            "reason": "No overstated, unsupported, or unqualified claim pattern detected.",
+            "suggested_rewrite": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "step": "05_decisions_applied",
+    "result": {
+      "71c2f638ce41": {
+        "decision": "approve",
+        "final_text": "Our revolutionary platform is the first and only solution on the market."
+      },
+      "2db970fe2be7": {
+        "decision": "edit",
+        "final_text": "We are a strong, well-tested solution on the market."
+      },
+      "1ada3fa16adf": {
+        "decision": "reject",
+        "final_text": null
+      }
+    }
+  },
+  {
+    "step": "06_final_output_computed",
+    "result": {
+      "final_text": "Our revolutionary platform is the first and only solution on the market. We are a strong, well-tested solution on the market."
+    }
+  },
+  {
+    "step": "07_real_storage_set",
+    "result": {
+      "ok": true,
+      "result": {
+        "ok": true
+      }
+    }
+  },
+  {
+    "step": "08_real_storage_get (same session/window)",
+    "result": {
+      "ok": true,
+      "result": {
+        "value": {
+          "claims": [
+            {
+              "id": "71c2f638ce41",
+              "original_text": "Our revolutionary platform is the first and only solution on the market.",
+              "classification": "NEEDS_EVIDENCE",
+              "reason": "Uses the superlative 'revolutionary' without citing evidence or a source to support the comparison.",
+              "suggested_rewrite": "Our a strong platform is the first and only solution on the market."
+            },
+            {
+              "id": "2db970fe2be7",
+              "original_text": "It is proven to eliminate 100% of reporting errors.",
+              "classification": "NEEDS_EVIDENCE",
+              "reason": "Claims production-readiness or proven status without test results, metrics, or a track record cited.",
+              "suggested_rewrite": "It is proven to eliminate 100% of reporting errors. (pending test results)"
+            },
+            {
+              "id": "1ada3fa16adf",
+              "original_text": "The dashboard refreshes every five minutes.",
+              "classification": "SUPPORTED",
+              "reason": "No overstated, unsupported, or unqualified claim pattern detected.",
+              "suggested_rewrite": null
+            }
+          ],
+          "decisions": {
+            "71c2f638ce41": {
+              "decision": "approve",
+              "final_text": "Our revolutionary platform is the first and only solution on the market."
+            },
+            "2db970fe2be7": {
+              "decision": "edit",
+              "final_text": "We are a strong, well-tested solution on the market."
+            },
+            "1ada3fa16adf": {
+              "decision": "reject",
+              "final_text": null
+            }
+          },
+          "final_text": "Our revolutionary platform is the first and only solution on the market. We are a strong, well-tested solution on the market.",
+          "saved_at": "2026-06-22T07:00:00.000Z"
+        }
+      }
+    }
+  },
+  {
+    "step": "09_simulated_reload (new session = new window_uuid)",
+    "result": {
+      "session_id": "sess-2",
+      "window_uuid": "d3dcfaea-b635-4bc0-9bc6-82a2fba673a6",
+      "token": "[REDACTED_DEV_SESSION_TOKEN]",
+      "expires_in": 30,
+      "view": "main",
+      "view_meta": {
+        "name": "main",
+        "title": "ProofPass",
+        "default": true,
+        "min_size": {
+          "w": 420,
+          "h": 560
+        },
+        "default_size": {
+          "w": 560,
+          "h": 720
+        },
+        "max_size": {
+          "w": 880,
+          "h": 1080
+        },
+        "resizable": true,
+        "movable": true,
+        "single_instance": false,
+        "icon": "icon.svg"
+      }
+    }
+  },
+  {
+    "step": "10_storage_get_after_reload",
+    "result": {
+      "ok": true,
+      "result": {
+        "value": null
+      }
+    }
+  },
+  {
+    "step": "11_SUMMARY",
+    "result": {
+      "app_loads": true,
+      "seed_text_entered_and_analyzed": true,
+      "real_tools_invoke_reaches_real_executa": true,
+      "structured_claim_cards_data": true,
+      "approve_edit_reject_applied": true,
+      "final_output_correct": true,
+      "storage_set_get_same_window": true,
+      "reload_persistence_across_new_window": false,
+      "reload_persistence_note": "FALSE as expected with --storage legacy: confirmed via anna_app_runtime_local/store.py source -- replace_runtime_state writes to the per-window InMemoryWindowSession.runtime_state, keyed by window_uuid. A new session (= new window_uuid, exactly what session/create mints on every page load per the dashboard's own start() bootstrap) does not share that state. Real persistence requires `--storage aps` + `anna-app login` (confirmed via --help)."
+    }
+  }
+]

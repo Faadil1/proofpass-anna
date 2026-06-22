@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/claude/proofpass/executas/claim-audit/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/proofpass
+collecting ... collected 8 items
+
+tests/plugin/test_claim_audit_contract.py::test_describe_returns_analyze_tool FAILED [ 12%]
+tests/plugin/test_claim_audit_contract.py::test_describe_does_not_expose_review_actions PASSED [ 25%]
+tests/plugin/test_claim_audit_contract.py::test_valid_invoke_returns_structured_claims PASSED [ 37%]
+tests/plugin/test_claim_audit_contract.py::test_seeded_input_flags_expected_classifications PASSED [ 50%]
+tests/plugin/test_claim_audit_contract.py::test_empty_input_rejected PASSED [ 62%]
+tests/plugin/test_claim_audit_contract.py::test_missing_text_argument_rejected PASSED [ 75%]
+tests/plugin/test_claim_audit_contract.py::test_unknown_tool_rejected PASSED [ 87%]
+tests/plugin/test_claim_audit_contract.py::test_malformed_json_rejected PASSED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_describe_returns_analyze_tool ______________________
+
+    def test_describe_returns_analyze_tool():
+        [resp] = _run_jsonrpc([{"jsonrpc": "2.0", "id": 1, "method": "describe"}])
+        assert "result" in resp
+        tool_names = {t["name"] for t in resp["result"]["tools"]}
+>       assert tool_names == {"analyze"}, "Executa must expose exactly one tool: analyze"
+E       AssertionError: Executa must expose exactly one tool: analyze
+E       assert {'analyze', 'improve_rewrite'} == {'analyze'}
+E         
+E         Extra items in the left set:
+E         'improve_rewrite'
+E         
+E         Full diff:
+E           {
+E               'analyze',
+E         +     'improve_rewrite',
+E           }
+
+tests/plugin/test_claim_audit_contract.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED tests/plugin/test_claim_audit_contract.py::test_describe_returns_analyze_tool
+========================= 1 failed, 7 passed in 0.35s ==========================

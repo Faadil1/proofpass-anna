@@ -1,0 +1,28 @@
+ENVIRONMENT_BLOCKED: Real browser E2E via Playwright
+
+Attempted: npx playwright install chromium
+Result: Download failed, HTTP 403 from cdn.playwright.dev
+Reason: cdn.playwright.dev is not in the bash_tool network egress allowlist.
+Allowlisted domains (per system config): api.anthropic.com, api.github.com,
+archive.ubuntu.com, codeload.github.com, crates.io, files.pythonhosted.org,
+github.com, index.crates.io, npmjs.com, npmjs.org, pypi.org, pythonhosted.org,
+raw.githubusercontent.com, registry.npmjs.org, registry.yarnpkg.com,
+security.ubuntu.com, static.crates.io, www.npmjs.com, www.npmjs.org,
+yarnpkg.com.
+
+No system Chromium/Chrome/Firefox binary found via `which` or filesystem
+search, and no apt package available for one within the allowlisted mirrors.
+
+This is a genuine environment/network wall, not a 2-iteration-fixable bug.
+Repair iterations do not apply to missing network access to a binary
+download host.
+
+Substitute approach (still no mock of the real Executa):
+Drive the real `anna-app dev --no-llm` server and the real claim-audit
+Executa process via raw HTTP requests against the dev server's RPC
+endpoint(s) and via direct stdio JSON-RPC against the real plugin process,
+asserting the full data flow end-to-end without a browser DOM. This proves
+the real tool invocation, real structured output, and real storage
+read/write through the real dev harness, but does NOT prove DOM rendering,
+click handling, or the bundle's app.js running inside an actual browser
+engine. That last piece remains classified ENVIRONMENT_BLOCKED.

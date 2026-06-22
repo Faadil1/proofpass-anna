@@ -1,0 +1,14 @@
+{
+    "ok": true,
+    "result": {
+        "claims": [
+            {
+                "id": "71f743911ceb",
+                "original_text": "Our revolutionary platform is the first and only solution proven to eliminate 100% of reporting errors and always saves every team at least 20 hours per week.",
+                "classification": "OVERSTATED",
+                "reason": "Contains an absolute claim ('always') that is rarely literally true and hard to defend.",
+                "suggested_rewrite": "Our revolutionary platform is the first and only solution proven to eliminate 100% of reporting errors and often saves every team at least 20 hours per week."
+            }
+        ]
+    }
+}

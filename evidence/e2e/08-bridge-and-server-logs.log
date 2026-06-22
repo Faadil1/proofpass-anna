@@ -1,0 +1,18 @@
+=== Anna bridge / server stdout+stderr (full boot log) ===
+anna-app dev
+  manifest          /home/claude/proofpass/manifest.json
+  bundle            /home/claude/proofpass/bundle/index.html
+  runtime           uvx anna-app-runtime-local@0.2.0a9
+  browser sdk       npm @anna-ai/app-runtime
+  spawning python bridge…
+  ✓ bridge ready
+  executas          tool-local-claim-audit
+  llm bridge        disabled (--no-llm)
+  storage backend   legacy (in-memory runtime_state)
+  ✓ dashboard http://localhost:5184/
+  press Ctrl+C to stop
+
+(Note: anna-app dev runs the python bridge as a child process; its own
+stderr is captured by the parent anna-app dev process and would appear
+in this same combined log stream above if any error/warning occurred.
+No errors were emitted during the full E2E run above.

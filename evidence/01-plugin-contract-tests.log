@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/claude/proofpass/executas/claim-audit/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/proofpass
+collecting ... collected 8 items
+
+tests/plugin/test_claim_audit_contract.py::test_describe_returns_analyze_tool PASSED [ 12%]
+tests/plugin/test_claim_audit_contract.py::test_describe_does_not_expose_review_actions PASSED [ 25%]
+tests/plugin/test_claim_audit_contract.py::test_valid_invoke_returns_structured_claims PASSED [ 37%]
+tests/plugin/test_claim_audit_contract.py::test_seeded_input_flags_expected_classifications PASSED [ 50%]
+tests/plugin/test_claim_audit_contract.py::test_empty_input_rejected PASSED [ 62%]
+tests/plugin/test_claim_audit_contract.py::test_missing_text_argument_rejected PASSED [ 75%]
+tests/plugin/test_claim_audit_contract.py::test_unknown_tool_rejected PASSED [ 87%]
+tests/plugin/test_claim_audit_contract.py::test_malformed_json_rejected PASSED [100%]
+
+============================== 8 passed in 0.33s ===============================

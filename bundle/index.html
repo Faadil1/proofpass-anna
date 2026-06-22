@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ProofPass</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <header>
+      <h1>ProofPass</h1>
+      <p class="tagline">Paste your draft. Review flagged claims. Approve, edit, or reject each one.</p>
+    </header>
+
+    <section id="input-section">
+      <textarea id="input-text" placeholder="Paste a professional update, project summary, or any claim-heavy text here..."></textarea>
+      <button id="analyze-btn" type="button">Analyze</button>
+      <span id="analyze-status" class="status" aria-live="polite"></span>
+    </section>
+
+    <section id="claims-section" hidden>
+      <h2>Flagged Claims</h2>
+      <div id="claims-list"></div>
+    </section>
+
+    <section id="output-section" hidden>
+      <h2>Approved Output</h2>
+      <div id="output-panel"></div>
+      <div id="saved-indicator" class="status"></div>
+    </section>
+  </main>
+
+  <script src="anna-tool-ids.js" defer></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
